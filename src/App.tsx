@@ -10,20 +10,10 @@ function App() {
   console.log('Search result:', results)
   return (
     <main>
-      <div className='min-h-screen bg-background text-foreground transition-colors duration-300'>
-        <Header/>
-        {results.length > 0 ? 
-          <div className='p-6 flex flex-row flex-wrap items-center justify-items-center gap-6'>
-            {results.map((movie) => (
-                <MovieCard key={movie.id} movie={movie}/>
-            ))}
-          </div>
-          :
-          <>
-            <Hero/>
-            <Tranding/>
-          </>
-        }
+      <div className='min-h-screen  text-foreground transition-colors duration-300'>
+        {/* <Header/> */}
+          <Hero/>
+          <Tranding/>
       </div>
     </main>
   )

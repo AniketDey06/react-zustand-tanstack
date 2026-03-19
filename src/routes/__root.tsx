@@ -11,4 +11,10 @@ export const Route = createRootRoute({
       <TanStackRouterDevtools/>
     </>
   ),
+  errorComponent: ({error}) => <div className='text-white'>
+    App Error{error}
+  </div>,
+  notFoundComponent: () => <div className='text-white'>
+    404 - Page not Found
+  </div>
 })

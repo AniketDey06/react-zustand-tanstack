@@ -1,19 +1,23 @@
 import './App.css'
-import Header from './components/Header'
 import Hero from './components/Hero'
-import MovieCard from './components/MovieCard'
 import Tranding from './components/Tranding'
-import useSearchStore from './store/searchStore'
+import { usePopulerMovies } from './lib/usePopulerMovies'
+
 
 function App() {
-  const results = useSearchStore(state => state.results)
-  console.log('Search result:', results)
+
+  const {movies, error, loading} = usePopulerMovies()
+
+  if(loading) return <div className='text-white'>Loading...</div>
+  if(error) return <div className='text-white'>error...</div>
+  if(!movies) return <div className='text-white'>No movies found...</div>
+
   return (
     <main>
       <div className='min-h-screen  text-foreground transition-colors duration-300'>
         {/* <Header/> */}
           <Hero/>
-          <Tranding/>
+          <Tranding movies={movies} />
       </div>
     </main>
   )

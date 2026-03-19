@@ -1,12 +1,18 @@
-import React, {  useState } from 'react';
 import { Search } from 'lucide-react';
+import React, { useState } from 'react';
 import useSearchStore from "../store/searchStore";
+import useBaseMovieStore  from '../store/movieStore';
+import { useNavigate } from '@tanstack/react-router'
+import performSearch from '../lib/performSearch';
 
 
 const SearchBar = () => {
+    const navigate = useNavigate()
      // You can replace this with your actual logic to show/hide the search input
     const [shouldShowSearch, setShouldShowSearch] = useState(false)
-    const performSearch = useSearchStore(state => state.performSearch)
+
+    const baseMovies = useBaseMovieStore(state => state.baseMovies)
+    const setResult = useSearchStore(state => state.setResult)
 
    
     const handleBlur = () => {
@@ -18,7 +24,18 @@ const SearchBar = () => {
 
 
     const searchQuery = (query: string) => {
-        performSearch(query)
+        const matchtitle = performSearch(query, baseMovies)
+        console.log(baseMovies);
+        
+        setResult(matchtitle.data)
+
+        navigate({
+            to: '/search',
+            search: (prev) => ({
+                ...prev,
+                movie: query,
+            }),
+        })
     };
 
 

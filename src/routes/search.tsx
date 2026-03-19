@@ -1,12 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
-import MOCK_DATA from '../data/mockdata.json'
 import MovieCard from '../components/MovieCard'
+import useSearchStore from '../store/searchStore'
+
 export const Route = createFileRoute('/search')({
   component: searchComponent,
 })
 
 function searchComponent() {
-  const results = MOCK_DATA.results
+  const {movie} = Route.useSearch()
+  console.log('Search query:', movie);
+
+  const results = useSearchStore(state => state.results)
+console.log('Search results from store:', results);
+
   return (
     <div>
       {results.length > 0 ? 
@@ -15,7 +21,7 @@ function searchComponent() {
               <MovieCard key={movie.id} movie={movie}/>
           ))}
         </div>
-        : <p>ud</p>
+        :<p className='text-white'>Not Data Found</p>
       }
     </div>
   )
